@@ -45,6 +45,9 @@ function Login({ onLogin }) {
       .then(res => res.json())
       .then(data => {
         alert(data.message);
+        // console.log(data.token);
+        localStorage.setItem("token", data.token);
+        navigate("/stu/list");
       })
 
     // 부모 컴포넌트에서 로그인 함수를 전달했다면 실행합니다.

@@ -12,6 +12,9 @@ import Register from './day3/Register';
 import Context2 from './day3/Context3';
 import List from './student/List';
 import View from './student/View';
+import Add from './student/Add';
+import Edit from './student/Edit';
+import Memo from './day4/Memo';
 
 
 function AppRouter() {
@@ -34,6 +37,10 @@ function AppRouter() {
 
         <Route path="/stu/list" element={<List />} />
         <Route path="/stu/view/:stuNo" element={<View />} />
+        <Route path="/stu/add" element={<Add />} />
+        <Route path="/stu/edit/:stuNo" element={<Edit />} />
+
+        <Route path="/memo" element={<Memo />} />
       </Routes>
     </BrowserRouter>
   );

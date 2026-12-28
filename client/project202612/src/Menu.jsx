@@ -14,6 +14,7 @@ function Menu() {
         <li><Link to="/context2">useContext</Link></li>
 
         <li><Link to="/stu/list">학생목록</Link></li>
+        <li><Link to="/memo">useMemo</Link></li>
         {/* <li><Link to="/state">State.js</Link></li> */}
       </ul>
     </nav>

@@ -1,10 +1,12 @@
 const oracledb = require('oracledb');
+require('dotenv').config()
+
 oracledb.fetchAsString = [oracledb.CLOB];
 
 const dbConfig = {
-    user: 'system',
-    password: 'text12#$',
-    connectString: '192.168.30.2:1521/xe',
+    user: process.env.DB_ID,
+    password: process.env.DB_PWD,
+    connectString: process.env.DB_ADDRESS,
     poolMin: 1,
     poolMax: 100,
     poolIncrement: 1

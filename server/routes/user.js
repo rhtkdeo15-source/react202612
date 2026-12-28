@@ -1,6 +1,8 @@
 const express = require('express');
 const bcrypt = require("bcrypt");
 const router = express.Router();
+const jwt = require('jsonwebtoken');
+require('dotenv').config()
 
 let connection;
 router.setConnection = (conn) => {
@@ -51,6 +53,13 @@ router.post('/login', async (req, res) => {
       let match = await bcrypt.compare(pwd, rows[0].PWD);
       if(match){
         message = "로그인 성공!";
+        const user = rows[0];
+        const token = jwt.sign({userId : user.USERID, name : user.NAME, status : user.STATUS}, process.env.JWT_KEY, {expiresIn : '1h'});
+        return res.json({
+                  success : true,
+                  message : message,
+                  token
+                });
       } else {
         message = "비밀번호를 확인해주세요.";
       }

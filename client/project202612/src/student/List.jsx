@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { jwtDecode } from 'jwt-decode';
 
 function List(){
+    const token = localStorage.getItem("token"); // 로컬 스토리지에서 토큰 꺼내기
+    const dToken = jwtDecode(token); // 디코딩
+    console.log(dToken); // 데이터 확인
+
     const navigate = useNavigate();
     const [list, setList] = useState([]);
 
@@ -28,6 +33,11 @@ function List(){
                         </li>
             })}
         </ul>
+        <div>
+            { dToken.status == "A" && <button onClick={()=>{
+                navigate("/stu/add");
+            }}>추가</button>}
+        </div>
     </>
 }
 
