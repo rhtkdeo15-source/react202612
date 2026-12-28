@@ -138,13 +138,14 @@ router.put('/:empNo', async (req, res) => {
       { autoCommit: true }
     );
     res.json({
-        success : true,
-        message : "수정되었습니다."
+        result : "success",
+        message : "추가되었습니다."
     });
   } catch (error) {
-    console.error('Error executing update', error);
-    res.status(500).send('Error executing update');
+    console.error('Error executing delete', error);
+    res.status(500).send('Error executing delete');
   }
 });
+
 
 module.exports = router;

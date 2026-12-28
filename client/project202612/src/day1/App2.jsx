@@ -1,6 +1,6 @@
 function App(){
 
-    let tag = <h3>Hello React</h3>;
+    let tag = <h3>Hello React!</h3>;
     let list = [
         <li>자바</li>,
         <li>오라클</li>,
@@ -19,24 +19,22 @@ function App(){
     for(let i=0; i<userList.length; i++){
         let user = userList[i];
         _userList.push(<li key={user.id}>이름 : {user.name}, 나이 : {user.age}</li>);
-    };
-    return(
-        <>
-            <h2>두번째 실습</h2>
-            <hr></hr>
-            {tag}
-            <hr></hr>
-            <ul>{list}</ul>
-            <hr></hr>
-            <ol>{_userList}</ol>
-            <hr></hr>
-            <ol>
-                {userList.map(item => {
-                    return <li key={item.id}>이름 : {item.name}, 나이 : {item.age}</li>
-                })}
-            </ol>
-        </>
-    )
+    }
+    return <>
+        <h2>두번째 실습</h2>
+        <hr></hr>
+        {tag}
+        <hr></hr>
+        <ul>{list}</ul>
+        <hr></hr>
+        <ol>{_userList}</ol>
+        <hr></hr>
+        <ol>
+            {userList.map(item => {
+                return <li key={item.id}>이름 : {item.name}, 나이 : {item.age}</li>
+            })}
+        </ol>
+    </>
 }
 
 export default App;
